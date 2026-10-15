@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/garbage_classifier?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8&allowPublicKeyRetrieval=true
-    username: root
-    password: 123456
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:
@@ -22,8 +22,8 @@ spring:
   mail:
     host: smtp.qq.com
     port: 587
-    username: 3290832279@qq.com
-    password: pzhvgiyrytwudaea
+    username: ${MAIL_USERNAME:your_email@qq.com}
+    password: ${MAIL_PASSWORD:your_auth_code}
     properties:
       mail:
         smtp:
@@ -31,17 +31,12 @@ spring:
           starttls:
             enable: true
 
-# 百度AI配置（你的应用信息）
 baidu:
   api:
-    # 你的 AppID: 7810199
-    app-id: 7810199
-    # 你的 API Key
-    api-key: S4jEfpnTjtrE0ofYtvP1pp1g
-    # 你的 Secret Key
-    secret-key: lgSEyTRKRXufHyydraL3vQmpJ460gqJv
-    # 垃圾分类API地址
-    url: https://aip.baidubce.com/rest/2.0/image-classify/v1/garbage
+    app-id: ${BAIDU_APP_ID:your_app_id}
+    api-key: ${BAIDU_API_KEY:your_api_key}
+    secret-key: ${BAIDU_SECRET_KEY:your_secret_key}
+    url: https://aip.baidubce.com/rest/2.0/image-classify/v2/advanced_general
 
 server:
   port: 8080
@@ -51,4 +46,3 @@ logging:
   level:
     com.example: DEBUG
     org.springframework.web: INFO
-
