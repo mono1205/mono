@@ -1,0 +1,29 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Maven
+target/
+libraries/
+*.jar
+*.war
+
+# 日志
+*.log
+nohup.out
+app.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 前端
+node_modules/
+dist/
+
+# 临时文件
+*.http
+apg
